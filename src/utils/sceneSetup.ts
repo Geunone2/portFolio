@@ -3,7 +3,7 @@ import type {SceneSetup} from "../types";
 
 export default function initialSetup(canvas: HTMLCanvasElement): SceneSetup {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x000000);
+    scene.background = new THREE.Color(0x1f1810);
 
     const camera = new THREE.PerspectiveCamera(
         50,
