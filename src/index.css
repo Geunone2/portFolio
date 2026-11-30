@@ -6,3 +6,27 @@
         @apply m-0 p-0 w-full h-full overflow-hidden
     }
 }
+
+/*
+ * 디자인 토큰 (레퍼런스 팔레트/무드 기준)
+ * - 크림 카드 위 글자색은 ink-900(본문), ink-500(보조)만 사용한다. (대비율 15.5 / 5.3)
+ * - accent(앰버)는 크림 위에서 글자/아이콘 색으로 쓰지 않는다. (대비율 2.4)
+ *   버튼은 accent 배경 + ink-900 글자(6.3), 어두운 배경 위에서는 글자색으로도 가능(6.3).
+ */
+@theme {
+    --color-cream-50: #f6f0e6;
+    --color-cream-100: #eadfce;
+    --color-cream-200: #e3d5c1;
+    --color-cream-300: #cdbca2;
+    --color-ink-900: #1f1810;
+    --color-ink-800: #3a2a1c;
+    --color-ink-500: #6d6255;
+    --color-accent: #c8913f;
+
+    /* Geist는 한글 글리프가 없어 Pretendard를 짝으로 쓴다 (main.tsx에서 npm 패키지로 번들) */
+    --font-sans: "Geist Variable", "Pretendard Variable", Pretendard, system-ui, -apple-system,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+
+    --radius-card: 1.5rem;
+    --shadow-card: 0 24px 60px -24px rgb(31 24 16 / 0.6);
+}
