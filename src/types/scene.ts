@@ -47,4 +47,6 @@ export interface UseSceneSetupResult {
     sceneRef: RefObject<THREE.Scene | null>;
     loadingProgress: number;
     isLoadingComplete: boolean;
+    /** 모델을 불러오지 못했다 (로딩 화면이 실패 상태를 보여준다) */
+    hasLoadError: boolean;
 }
