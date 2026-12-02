@@ -1,9 +1,5 @@
 import * as THREE from 'three';
 
-export function createRaycaster(): THREE.Raycaster {
-    return new THREE.Raycaster();
-}
-
 export function getMousePosition(
     event: MouseEvent,
     canvas: HTMLCanvasElement
@@ -23,22 +19,4 @@ export function getIntersectedObjects(
 ): THREE.Intersection[] {
     raycaster.setFromCamera(mouse, camera);
     return raycaster.intersectObjects(objects, true);
-}
-
-export function getClickableObject(
-    intersects: THREE.Intersection[]
-): THREE.Object3D | null {
-    // 🔑 모든 intersects를 순회하면서 클릭 가능한 오브젝트 찾기
-    for (const intersect of intersects) {
-        let object = intersect.object;
-
-        while (object) {
-            if (object.userData.clickable) {
-                return object;
-            }
-            object = object.parent as THREE.Object3D;
-        }
-    }
-
-    return null;
 }

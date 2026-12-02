@@ -9,13 +9,13 @@
  * (이 선형 구간은 CSS 만으로 정확히 표현하기 어려워 resize 때마다 계산해 html 의 font-size 에 쓴다.)
  * 카드 구도 계산은 루트 글꼴 크기(rem)를 읽어서 이 크기를 그대로 따라간다.
  */
-export const UI_SCALE = 1.25;
+const UI_SCALE = 1.25;
 /** 이 너비 이상에서 배율 전부 적용 / 이 너비 이하에서는 1배 (사이는 선형) */
 const FULL_WIDTH = 1280;
 const NONE_WIDTH = 768;
 
 /** 화면 너비에 따라 실제로 적용하는 배율 */
-export function effectiveUiScale(width: number, requested: number = UI_SCALE): number {
+function effectiveUiScale(width: number, requested: number = UI_SCALE): number {
     if (width >= FULL_WIDTH) return requested;
     if (width <= NONE_WIDTH) return 1;
     return 1 + (requested - 1) * ((width - NONE_WIDTH) / (FULL_WIDTH - NONE_WIDTH));

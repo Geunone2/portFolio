@@ -54,7 +54,7 @@ function flattenDepth(mesh: THREE.Mesh, {depth, wall}: {depth: number; wall: 1 |
 
 const TEXTURES = "/assets/textures";
 
-export const FRAME_IMAGES: FrameImage[] = [
+const FRAME_IMAGES: FrameImage[] = [
     // CAVAC (벽이 +z 쪽. 튀어나온 7.8cm 를 NextFrame 액자와 같은 2cm 로 줄인다)
     {meshes: ["Object005_squirrel_manual_bake_0"], path: `${TEXTURES}/frame-cavac.png`, flatten: {depth: 0.02, wall: 1}},
     // RE:BOOT (오른쪽 벽 첫 번째 액자 자리. 원래 tess 액자는 원래 그림으로 되돌아간다)
@@ -95,7 +95,7 @@ interface EmptyFrameTarget {
     names: string[];
     wall: Wall;
 }
-export const EMPTY_FRAMES: EmptyFrameTarget[] = [
+const EMPTY_FRAMES: EmptyFrameTarget[] = [
     {names: ["end_frame_end_frame_manual_bake_0"], wall: "-x"}, // x -12.56, 1.17×0.65m, 끝 홀 쪽(+x)을 본다
 ];
 

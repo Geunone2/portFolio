@@ -13,16 +13,6 @@ export interface SceneSetup {
 }
 
 /**
- * 씬 초기화 결과 (OrbitControls 포함)
- */
-export interface SceneSetupResult {
-    scene: THREE.Scene;
-    camera: THREE.PerspectiveCamera;
-    renderer: THREE.WebGLRenderer;
-    controls: OrbitControls
-}
-
-/**
  * 애니메이션 설정
  * from: src/load/AnimationLoader.ts
  */

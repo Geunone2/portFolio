@@ -18,7 +18,7 @@ const WEIGHT_BUFFERS = 45;
 const WEIGHT_IMAGES = 50;
 const WEIGHT_POST = 5;
 
-export interface LoadProgress {
+interface LoadProgress {
     manager: THREE.LoadingManager;
     /** 직접 받아 blob URL 로 끼워 넣을 버퍼의 주소. 매니저가 이 항목은 이미지로 세지 않게 한다 */
     registerBufferUrl: (url: string) => void;

@@ -2,7 +2,7 @@ import type {Stop, Waypoint} from "../camera/stops.ts";
 
 /** 상단 메뉴 항목. 순서는 휠/키보드 정류장 이동 순서(WAYPOINT_ORDER)와 같다. */
 export const NAV_ITEMS = ["Home", "About", "Works", "Contact"] as const;
-export type NavItem = (typeof NAV_ITEMS)[number];
+type NavItem = (typeof NAV_ITEMS)[number];
 
 /** 메뉴 항목을 누르면 가는 정류장. Works 는 구간의 첫 정류장인 입구로 간다. */
 export const NAV_WAYPOINT: Record<NavItem, Waypoint> = {Home: "start", About: "about", Works: "entrance", Contact: "end"};

@@ -10,9 +10,9 @@ import type * as THREE from "three";
  */
 
 /** 액자보다 이만큼(m) 이상 앞에 있는 물체는 액자를 가린 것으로 본다 */
-export const FRAME_OCCLUSION_TOLERANCE = 0.3;
+const FRAME_OCCLUSION_TOLERANCE = 0.3;
 
-export function isVisibleInScene(object: THREE.Object3D | null): boolean {
+function isVisibleInScene(object: THREE.Object3D | null): boolean {
     for (let current = object; current; current = current.parent) {
         if (!current.visible) return false;
     }

@@ -39,7 +39,7 @@ import {currentViewport} from "./viewport.ts";
  * 이동 중에 부른 이동은 무시하고(false 를 돌려준다), 시작과 도착은 events 로 알린다.
  */
 
-export interface CameraRigDeps {
+interface CameraRigDeps {
     scene: THREE.Object3D;
     camera: THREE.PerspectiveCamera;
     controls: OrbitControls;
@@ -52,7 +52,7 @@ export interface CameraRigState {
     placement: Placement | null;
 }
 
-export interface CameraRigEvents {
+interface CameraRigEvents {
     onTravelStart?: (state: CameraRigState, from: Stop) => void;
     onArrive?: (state: CameraRigState) => void;
 }
