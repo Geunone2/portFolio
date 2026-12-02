@@ -13,7 +13,6 @@ export function useSceneSetup(): UseSceneSetupResult {
     const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
     const controlsRef = useRef<OrbitControls>(null);
     const sceneRef = useRef<THREE.Scene | null>(null);
-    const animationIdRef = useRef<number | null>(null);
 
     const [loadingProgress, setLoadingProgress] = useState(0);
     const [isLoadingComplete, setIsLoadingComplete] = useState(false);
@@ -23,6 +22,12 @@ export function useSceneSetup(): UseSceneSetupResult {
         if (!canvas) return;
 
         canvasRef.current = canvas;
+
+        // 개발 모드(StrictMode)에서는 효과가 마운트 → 정리 → 재마운트로 두 번 실행된다.
+        // 정리된 실행이 시작한 모델 로드가 뒤늦게 끝나도 루프를 시작하거나 상태를 바꾸지 않도록 cancelled 로 막고,
+        // 루프 id 는 이 실행 안의 변수로 두어 정리가 항상 자기 루프를 멈추게 한다.
+        let cancelled = false;
+        let animationId: number | null = null;
 
         const {scene, camera, renderer} = initialSetup(canvas);
         const controls = createOrbitControls(camera, renderer.domElement);
@@ -45,9 +50,10 @@ export function useSceneSetup(): UseSceneSetupResult {
         updateCameraFOV();
 
         loadGLTFModel("/assets/scene.gltf", (progress) => {
-            setLoadingProgress(progress);
+            if (!cancelled) setLoadingProgress(progress);
         })
             .then(({model, animations}) => {
+                if (cancelled) return;
                 scene.add(model);
                 setIsLoadingComplete(true);
 
@@ -55,7 +61,7 @@ export function useSceneSetup(): UseSceneSetupResult {
                 const clock = new THREE.Clock();
 
                 function animate() {
-                    animationIdRef.current = requestAnimationFrame(animate);
+                    animationId = requestAnimationFrame(animate);
 
                     const delta = clock.getDelta();
                     if (animationSetup) {
@@ -69,7 +75,7 @@ export function useSceneSetup(): UseSceneSetupResult {
                 animate();
             })
             .catch((error) => {
-                console.error("모델 로드 실패:", error);
+                if (!cancelled) console.error("모델 로드 실패:", error);
             });
 
         // 리사이즈 핸들러 (FOV 업데이트 추가)
@@ -92,9 +98,10 @@ export function useSceneSetup(): UseSceneSetupResult {
 
         // 클린업
         return () => {
+            cancelled = true;
             window.removeEventListener('resize', handleResize);
-            if (animationIdRef.current) {
-                cancelAnimationFrame(animationIdRef.current);
+            if (animationId !== null) {
+                cancelAnimationFrame(animationId);
             }
             controls.dispose();
             renderer.dispose();
