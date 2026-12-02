@@ -86,7 +86,11 @@ export function useStopInput({enabled, canvasRef, cameraRef, controlsRef, sceneR
         };
 
         const onMouseMove = (event: MouseEvent) => {
-            if (event.target !== canvas) return;
+            // 커서가 메뉴·카드 같은 화면 위 요소로 옮겨 가면 액자에서 벗어난 것이다. (커서 모양은 그 요소가 정한다)
+            if (event.target !== canvas) {
+                setHoverKey((prev) => (prev === null ? prev : null));
+                return;
+            }
             // 둘러볼 수 있을 때만 grab 커서, 액자를 고를 수 있는 정류장에서는 액자 위에서 pointer
             const lookingAround = canLookAround();
             const overKey = lookingAround && canClickFrames() ? pickProject(event) : null;
@@ -181,10 +185,15 @@ export function useStopInput({enabled, canvasRef, cameraRef, controlsRef, sceneR
             held.delete(event.key);
         };
         const onBlur = () => held.clear();
+        // 커서가 창 밖으로 나가면(relatedTarget 이 없음) 호버를 푼다.
+        const onMouseOut = (event: MouseEvent) => {
+            if (!event.relatedTarget) setHoverKey((prev) => (prev === null ? prev : null));
+        };
 
         window.addEventListener("pointerdown", onPointerDown, true);
         window.addEventListener("click", onClick, true);
         window.addEventListener("mousemove", onMouseMove, true);
+        window.addEventListener("mouseout", onMouseOut);
         window.addEventListener("wheel", onWheel, {capture: true, passive: true});
         window.addEventListener("keydown", onKeyDown);
         window.addEventListener("keyup", onKeyUp);
@@ -194,6 +203,7 @@ export function useStopInput({enabled, canvasRef, cameraRef, controlsRef, sceneR
             window.removeEventListener("pointerdown", onPointerDown, true);
             window.removeEventListener("click", onClick, true);
             window.removeEventListener("mousemove", onMouseMove, true);
+            window.removeEventListener("mouseout", onMouseOut);
             window.removeEventListener("wheel", onWheel, true);
             window.removeEventListener("keydown", onKeyDown);
             window.removeEventListener("keyup", onKeyUp);
