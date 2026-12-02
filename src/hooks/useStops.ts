@@ -22,7 +22,7 @@ interface UseStopsParams {
 }
 
 /** 화면이 읽는 정류장 상태. 카메라 장치(CameraRig)의 이동 시작/도착 알림으로 갱신한다. */
-export interface StopsView extends CameraRigState {
+interface StopsView extends CameraRigState {
     /** 카메라 이동이 끝나 도착한 상태인지 */
     settled: boolean;
     /** 카드를 보여줄지. 프로젝트와 시점이 고정된 정류장(About, 끝)은 도착한 뒤에 보인다. */

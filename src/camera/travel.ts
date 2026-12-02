@@ -36,7 +36,7 @@ export function setLookAround(controls: OrbitControls, on: boolean, camera?: THR
 
 const wrapAngle = (angle: number) => Math.atan2(Math.sin(angle), Math.cos(angle));
 
-export interface TravelOptions {
+interface TravelOptions {
     /**
      * true: 먼저 진행 방향(통로 축 ±x)으로 시선을 맞추고, 걷는 동안 서서히 목적지 시선으로 돌린다. (프로젝트 선택)
      * false: 현재 시선에서 목적지 시선으로 가장 짧게 돌린다. (입구/가운데/끝 이동)
@@ -63,7 +63,7 @@ export interface TravelOptions {
 /**
  * 이동하면서 시선을 서서히 바꾸는 카메라 이동.
  * 위치와 시선(yaw/pitch)을 하나의 진행도(p)로 함께 보간하므로 "도착한 뒤에 시점이 바뀌는" 구간이 없다.
- * (옛 cameraAnimation 은 시선 목표점을 최종 목표로 곧장 보간해서, 목표점이 카메라 가까이 있을 때
+ * (시선 목표점을 최종 목표로 곧장 보간하면, 목표점이 카메라 가까이 있을 때
  *  출발 직후 시선이 홱 돌아가거나 도착 직전에 한꺼번에 돌아간다.)
  * 이동하는 동안 controls 를 끄고, 도착하면 다시 켠 뒤 onComplete 를 부른다. 반환값(tween)을 kill 하면 이동을 멈춘다.
  */

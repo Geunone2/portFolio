@@ -33,7 +33,7 @@ export interface Viewport {
 }
 
 /** 화면에서 카드가 비워 둔 영역(px) */
-export interface FreeArea {
+interface FreeArea {
     left: number;
     right: number;
     top: number;
@@ -66,7 +66,7 @@ export function isStackedLayout({width, height}: Viewport): boolean {
     return width <= MOBILE_MAX_WIDTH || height >= width;
 }
 /** 하단 시트의 최대 높이(50vh)와 액자까지의 여백. 카드 CSS 의 max-h 와 같은 값이어야 한다. */
-export const SHEET_MAX_HEIGHT_VH = 50;
+const SHEET_MAX_HEIGHT_VH = 50;
 const SHEET_RATIO = SHEET_MAX_HEIGHT_VH / 100;
 /** 빈 영역 안에서 액자가 차지할 최대 비율(폭 / 높이) */
 const FRAME_WIDTH_SHARE = 0.4;
@@ -85,18 +85,18 @@ const FRAME_EDGE_MARGIN_REM = 1;
  * 통로 폭(1.8m) 때문에 벽에서 더 물러날 수 없어서, 액자를 작게 하는 수단은 시야각뿐이다.
  * 시선이 벽에 수직이라 액자 자체는 찌그러지지 않는다.
  */
-export const PROJECT_FOV = 60;
+const PROJECT_FOV = 60;
 /**
  * 액자 앞 거리 범위(m). 통로 폭(1.8m) 때문에 반대편 벽 앞까지만 물러날 수 있다.
  * 시트 레이아웃(세로 화면)은 화면 폭이 좁아 액자가 가로로 넘치지 않도록 반대편 벽 가까이(≈0.1m)까지 더 물러난다.
  * 카메라는 그 벽을 등지고 있어서 벽이 화면에 보이지 않는다.
  */
-export const MIN_VIEW_DISTANCE = 0.9;
-export const MAX_VIEW_DISTANCE = 1.55;
-export const MAX_VIEW_DISTANCE_STACKED = 1.7;
+const MIN_VIEW_DISTANCE = 0.9;
+const MAX_VIEW_DISTANCE = 1.55;
+const MAX_VIEW_DISTANCE_STACKED = 1.7;
 
 /** 카드를 피한 빈 영역. 시트 레이아웃은 카드가 아래에 깔리고, 그 밖에는 카드가 `side` 쪽에 선다. */
-export function freeAreaFor(viewport: Viewport, side: CardSide): FreeArea {
+function freeAreaFor(viewport: Viewport, side: CardSide): FreeArea {
     const {width, height} = viewport;
     const rem = remOf(viewport);
     const top = NAV_BAR_REM * rem;
@@ -134,7 +134,7 @@ export interface DistanceRange {
 }
 
 /** 통로 벽 액자(프로젝트)의 거리 범위. 통로 폭(1.8m)에 맞춘 값이다. */
-export const PROJECT_DISTANCE_RANGE: DistanceRange = {
+const PROJECT_DISTANCE_RANGE: DistanceRange = {
     min: MIN_VIEW_DISTANCE,
     max: MAX_VIEW_DISTANCE,
     maxStacked: MAX_VIEW_DISTANCE_STACKED,
@@ -330,29 +330,3 @@ export function planeScreenRect(camera: THREE.PerspectiveCamera, corners: THREE.
     return {left: Math.min(...xs), top: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys)};
 }
 
-/** 검증용: 주어진 시점에서 액자가 화면에 차지하는 사각형(px) */
-export function frameScreenRect(frame: THREE.Box3, view: ComposedView, viewport: Viewport) {
-    const camera = new THREE.PerspectiveCamera(view.fov, viewport.width / viewport.height, 0.1, 1000);
-    camera.position.copy(view.position);
-    camera.lookAt(view.lookAt);
-    camera.updateMatrixWorld();
-    camera.updateProjectionMatrix();
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    for (const x of [frame.min.x, frame.max.x]) {
-        for (const y of [frame.min.y, frame.max.y]) {
-            for (const z of [frame.min.z, frame.max.z]) {
-                const p = new THREE.Vector3(x, y, z).project(camera);
-                const sx = (p.x * 0.5 + 0.5) * viewport.width;
-                const sy = (1 - (p.y * 0.5 + 0.5)) * viewport.height;
-                minX = Math.min(minX, sx);
-                maxX = Math.max(maxX, sx);
-                minY = Math.min(minY, sy);
-                maxY = Math.max(maxY, sy);
-            }
-        }
-    }
-    return {minX, maxX, minY, maxY};
-}

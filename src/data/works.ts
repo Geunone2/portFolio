@@ -1,7 +1,7 @@
 import type {ProjectKey} from "../camera/stops.ts";
 
 /** 프로젝트 카드 하나의 문구. 액자 메시와 시점은 camera/stops.ts 에 있다. */
-export interface WorkInfo {
+interface WorkInfo {
     name: string;
     period: string;
     team: string;

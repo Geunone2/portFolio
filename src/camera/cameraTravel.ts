@@ -12,19 +12,19 @@
 /** 평균 속도 기본값(m/s). 시작 → 입구 이동의 평균 속도이며, 정류장 이동의 기준이다. 디자인 단계에서 눈으로 맞춘 값. */
 export const DEFAULT_TRAVEL_SPEED = 3.5;
 /** 이동 시간의 하한(초). 가까운 이동도 이 정도는 걸려야 이동으로 읽힌다. (프로젝트 이동) */
-export const MIN_TRAVEL_SECONDS = 1.4;
+const MIN_TRAVEL_SECONDS = 1.4;
 /**
  * 이동 시간의 상한(초). (프로젝트 이동)
  * 정류장 이동은 최고 속도로 달리는 구간만 늘어나므로 가장 긴 27m(시작 ↔ 끝)도 4.7초라 상한이 필요 없다.
  */
-export const MAX_TRAVEL_SECONDS = 5;
+const MAX_TRAVEL_SECONDS = 5;
 /** 회전 시간: 기본 0.6초 + 라디안당 0.35초 (180° ≈ 1.7초) */
-export const TURN_BASE_SECONDS = 0.6;
-export const TURN_SECONDS_PER_RADIAN = 0.35;
+const TURN_BASE_SECONDS = 0.6;
+const TURN_SECONDS_PER_RADIAN = 0.35;
 /** 이징(2차 가감속)의 최고 속도는 평균 속도의 2배다. */
-export const PEAK_SPEED_FACTOR = 2;
+const PEAK_SPEED_FACTOR = 2;
 /** 정류장 이동의 가속/감속 시간(초). 시작 → 입구(5.3m, 평균 3.5m/s = 1.5초)의 절반이다. */
-export const STOP_RAMP_SECONDS = 0.75;
+const STOP_RAMP_SECONDS = 0.75;
 /** 정류장 이동에서 시선이 진행 방향에서 이 각도(rad)보다 더 벗어나 있으면(등지고 있으면) 먼저 돌아선다. */
 export const TURN_AROUND_THRESHOLD = Math.PI / 3;
 /**
@@ -48,7 +48,7 @@ export function travelSeconds(distance: number, turnAngle: number, averageSpeed:
     return Math.min(seconds, MAX_TRAVEL_SECONDS);
 }
 
-export interface StopTravelPlan {
+interface StopTravelPlan {
     /** 이동만 보았을 때의 시간(초) */
     seconds: number;
     /** 시간 진행도(0..1) → 이동 진행도(0..1). 가속 → 등속 → 감속 */
@@ -83,12 +83,7 @@ export function stopTravelPlan(distance: number, averageSpeed: number): StopTrav
     return {seconds, ease, topSpeed};
 }
 
-/** 정류장 이동 시간: 이동 시간과, 많이 도는 이동의 회전 시간 중 긴 쪽 */
-export function stopTravelSeconds(distance: number, turnAngle: number, averageSpeed: number): number {
-    return Math.max(stopTravelPlan(distance, averageSpeed).seconds, turnSeconds(turnAngle));
-}
-
-export interface TurnWindows {
+interface TurnWindows {
     /** 이 진행도(0..1)까지 진행 방향으로 돌아선다 */
     alignEnd: number;
     /** 이 진행도부터 목적지 시선으로 돌린다 (1이면 돌리지 않음) */
