@@ -1,4 +1,4 @@
-import type {ProjectKey, Stop} from "../camera/stops.ts";
+import type {Stop} from "../camera/stops.ts";
 
 /** 직무. Home 과 About 카드가 같이 쓴다. */
 export const ROLE = "Frontend Developer";
@@ -22,11 +22,4 @@ export const NAV_HINT: Partial<Record<Stop, string>> = {
     start: "스크롤 또는 ↑↓ 키로 이동 · ←→ 키로 둘러보기",
     entrance: "스크롤 또는 ↑↓ 키로 이동 · ←→ 키로 둘러보기",
     end: "스크롤을 올리거나 ↑ 키로 돌아가기",
-};
-
-/** 액자 호버 칩에 쓰는 프로젝트 이름 (프로젝트 카드 문구는 #37) */
-export const PROJECT_NAMES: Record<ProjectKey, string> = {
-    cavac: "CAVAC",
-    reboot: "RE:BOOT",
-    nextFrame: "NextFrame",
 };

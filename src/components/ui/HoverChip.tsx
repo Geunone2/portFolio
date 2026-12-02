@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import {PROJECT_ORDER, type ProjectKey} from "../../camera/stops.ts";
-import {PROJECT_NAMES} from "../../data/siteCopy.ts";
+import {WORKS} from "../../data/works.ts";
 
 interface HoverChipProps {
     /** 커서가 올라가 있는 액자(없으면 null) */
@@ -43,7 +43,7 @@ export default function HoverChip({projectKey}: HoverChipProps) {
             className={`pointer-events-none fixed top-0 left-0 z-30 whitespace-nowrap rounded-full bg-ink-900/85 px-3 py-1.5 text-xs text-cream-50
                 ring-1 ring-cream-50/25 backdrop-blur transition-opacity duration-150 mobile:hidden ${projectKey ? "opacity-100" : "opacity-0"}`}
         >
-            <span className="font-semibold">{PROJECT_NAMES[lastKey]}</span>
+            <span className="font-semibold">{WORKS[lastKey].name}</span>
             <span className="text-cream-50/70"> · 클릭해서 보기</span>
         </div>
     );
