@@ -1,6 +1,27 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
+/*
+ * 웹폰트 (사용자가 내려받은 Google Fonts 가변 폰트를 필요한 글자만 남겨 줄인 것 — scripts/subset-fonts.py)
+ * - Cormorant Garamond: 이름·직무·제목·프로젝트명·라벨 (font-display). 한글 글리프가 없어 한글은 다음 글꼴(Noto Serif KR)로 그려진다.
+ * - Noto Serif KR: 본문 글자 전부(기본 글꼴).
+ */
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("/assets/fonts/CormorantGaramond-Variable.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Noto Serif KR";
+    src: url("/assets/fonts/NotoSerifKR-Variable.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 @layer base {
     html, body {
         @apply m-0 p-0 w-full h-full overflow-hidden
@@ -23,9 +44,10 @@
     --color-ink-500: #6d6255;
     --color-accent: #c8913f;
 
-    /* Geist는 한글 글리프가 없어 Pretendard를 짝으로 쓴다 (main.tsx에서 npm 패키지로 번들) */
-    --font-sans: "Geist Variable", "Pretendard Variable", Pretendard, system-ui, -apple-system,
-    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    /* 본문(기본) / 이름·제목·라벨. 서브셋에 없는 글자는 시스템 명조로 대신한다. */
+    --font-body: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+    --font-display: "Cormorant Garamond", "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+    --default-font-family: var(--font-body);
 
     --radius-card: 1.5rem;
     --shadow-card: 0 24px 60px -24px rgb(31 24 16 / 0.6);
