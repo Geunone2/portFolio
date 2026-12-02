@@ -2,6 +2,7 @@ import {useCallback, useEffect, useRef, useState, type RefObject} from "react";
 import * as THREE from "three";
 import type {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {createCameraRig, type CameraRig, type CameraRigState} from "../camera/cameraRig.ts";
+import {isSameRect, measureEndCanvasRect, type ScreenRect} from "../camera/endRect.ts";
 import {isFixedView} from "../camera/stopComposition.ts";
 import {PROJECT_ORDER, WAYPOINT_ORDER, viewFor, type ProjectKey, type Waypoint} from "../camera/stops.ts";
 import {travelToView} from "../camera/travel.ts";
@@ -42,10 +43,20 @@ const INITIAL_VIEW: StopsView = {stop: "start", project: null, placement: null, 
 export function useStops({sceneRef, cameraRef, controlsRef}: UseStopsParams) {
     const [entered, setEntered] = useState(false);
     const [view, setView] = useState<StopsView>(INITIAL_VIEW);
+    /** 끝 정류장에서 액자 안쪽 캔버스가 화면에서 차지하는 사각형(Contact 글씨 자리). 끝에 도착해 있을 때만 있다. */
+    const [endRect, setEndRect] = useState<ScreenRect | null>(null);
     const rigRef = useRef<CameraRig | null>(null);
     const enteringRef = useRef(false);
     /** 프로젝트를 보는 동안 브라우저 기록에 쌓아 둔 칸이 있는지 */
     const historyEntryRef = useRef(false);
+
+    /** 끝에 도착해 있으면 Contact 글씨 자리를 다시 재고, 아니면 비운다. */
+    const measureEnd = useCallback((rig: CameraRig) => {
+        const camera = cameraRef.current;
+        const spec = rig.composedSpec;
+        const next = camera && spec && rig.state.stop === "end" ? measureEndCanvasRect(camera, spec) : null;
+        setEndRect((prev) => (isSameRect(prev, next) ? prev : next));
+    }, [cameraRef]);
 
     const enter = useCallback(() => {
         const camera = cameraRef.current;
@@ -63,15 +74,21 @@ export function useStops({sceneRef, cameraRef, controlsRef}: UseStopsParams) {
         const controls = controlsRef.current;
         if (!scene || !camera || !controls) return;
         const rig = createCameraRig({scene, camera, controls}, {
-            onTravelStart: (state) => setView({...state, settled: false, cardVisible: false}),
-            onArrive: (state) => setView({...state, settled: true, cardVisible: state.stop === "project" || isFixedView(state.stop)}),
+            onTravelStart: (state) => {
+                setView({...state, settled: false, cardVisible: false});
+                setEndRect(null);
+            },
+            onArrive: (state) => {
+                setView({...state, settled: true, cardVisible: state.stop === "project" || isFixedView(state.stop)});
+                measureEnd(rig);
+            },
         });
         rigRef.current = rig;
         return () => {
             rig.dispose();
             rigRef.current = null;
         };
-    }, [entered, sceneRef, cameraRef, controlsRef]);
+    }, [entered, sceneRef, cameraRef, controlsRef, measureEnd]);
 
     /** 어떤 경로(카드 버튼, 스크롤, Esc, 메뉴)로 프로젝트를 나가든 브라우저 기록 한 칸을 되돌려 뒤로가기와 맞춘다. */
     const releaseHistoryEntry = useCallback(() => {
@@ -162,20 +179,23 @@ export function useStops({sceneRef, cameraRef, controlsRef}: UseStopsParams) {
         };
     }, [entered]);
 
-    // 창 크기가 바뀌면(카드 폭, 화면 비율이 달라진다) 도착해 있는 구도를 다시 맞춘다.
+    // 창 크기가 바뀌면(카드 폭, 화면 비율이 달라진다) 도착해 있는 구도를 다시 맞추고, 끝이면 Contact 글씨 자리도 다시 잰다.
     useEffect(() => {
         if (!entered) return;
         let frame = 0;
         const onResize = () => {
             cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(() => rigRef.current?.recompose());
+            frame = requestAnimationFrame(() => {
+                const rig = rigRef.current;
+                if (rig?.recompose()) measureEnd(rig);
+            });
         };
         window.addEventListener("resize", onResize);
         return () => {
             window.removeEventListener("resize", onResize);
             cancelAnimationFrame(frame);
         };
-    }, [entered]);
+    }, [entered, measureEnd]);
 
-    return {entered, enter, ...view, rigRef, goTo, leaveProject, selectProject, stepProject, stepStop};
+    return {entered, enter, ...view, endRect, rigRef, goTo, leaveProject, selectProject, stepProject, stepStop};
 }
