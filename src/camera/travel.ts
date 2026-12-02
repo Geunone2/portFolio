@@ -56,6 +56,8 @@ export interface TravelOptions {
     forceTurnAround?: boolean;
     /** 평균 이동 속도(m/s). 정류장 이동은 시작 → 입구의 평균 속도가 기준이다. */
     speed?: number;
+    /** 지정하면 이동 시간 모델 대신 이 시간(초)으로 이동한다. (입장 연출) */
+    duration?: number;
 }
 
 /**
@@ -70,7 +72,7 @@ export function travelToView(
     controls: OrbitControls,
     view: CameraView,
     onComplete: () => void,
-    {alignToWalk = false, stopMotion = false, forceTurnAround = false, speed = DEFAULT_TRAVEL_SPEED}: TravelOptions = {},
+    {alignToWalk = false, stopMotion = false, forceTurnAround = false, speed = DEFAULT_TRAVEL_SPEED, duration: fixedDuration}: TravelOptions = {},
 ): gsap.core.Tween {
     const start = camera.position.clone();
     // 프로젝트를 볼 때는 시야각을 넓히고, 나올 때는 평소 값으로 되돌린다. (위치/시선과 같은 진행도로 함께 보간)
@@ -112,7 +114,7 @@ export function travelToView(
     const travelDistance = start.distanceTo(view.position);
     const turnTotal = alignAngle + turnAngle;
     const plan = stopMotion ? stopTravelPlan(travelDistance, speed) : null;
-    const duration = plan ? Math.max(plan.seconds, turnSeconds(turnTotal)) : travelSeconds(travelDistance, turnTotal, speed);
+    const duration = fixedDuration ?? (plan ? Math.max(plan.seconds, turnSeconds(turnTotal)) : travelSeconds(travelDistance, turnTotal, speed));
     const ease = plan ? plan.ease : gsap.parseEase("power1.inOut");
     // 돌아서 걷는 이동은 시선을 진행도가 아니라 시간 기준 일정(돌아서기 → 걷기 → 도착 시선)으로 돌린다.
     const windows = turnsAround ? turnWindows(alignAngle, turnAngle, duration) : null;
