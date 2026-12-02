@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {TEXTURE_MAPPING, type TextureMappingKey} from "./textureConfig.ts";
 import type {ModelLoadResult} from "../types";
 import {loadHighQualityTexture} from "../utils/loadHightQualityTexture.ts";
+import {applyEmptyFrames, applyFrameImages} from "./frameImages.ts";
 
 export function loadGLTFModel(
     modelPath: string,
@@ -10,6 +12,8 @@ export function loadGLTFModel(
     : Promise<ModelLoadResult> {
     return new Promise((resolve, reject) => {
         const loader = new GLTFLoader();
+        // scene.gltf 의 지오메트리는 EXT_meshopt_compression 으로 압축돼 있다(23MB → 6.6MB). 텍스처는 EXT_texture_webp (GLTFLoader 기본 지원).
+        loader.setMeshoptDecoder(MeshoptDecoder);
         const textureLoader = new THREE.TextureLoader();
 
         loader.load(
@@ -88,6 +92,13 @@ export function loadGLTFModel(
                             mesh.material = material;
                         }
                     });
+
+                    // 프로젝트 액자 이미지와 Contact 빈 액자. 실패해도 씬은 보여준다(원래 그림이 그대로 남는다).
+                    await Promise.all([
+                        applyFrameImages(model).catch((error) => console.error("액자 이미지 교체 실패", error)),
+                        applyEmptyFrames(model).catch((error) => console.error("빈 액자 교체 실패", error)),
+                    ]);
+
                     resolve({
                         model,
                         animations: gltf.animations,
