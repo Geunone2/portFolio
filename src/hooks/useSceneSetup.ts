@@ -15,6 +15,7 @@ export function useSceneSetup(): UseSceneSetupResult {
 
     const [loadingProgress, setLoadingProgress] = useState(0);
     const [isLoadingComplete, setIsLoadingComplete] = useState(false);
+    const [hasLoadError, setHasLoadError] = useState(false);
 
     useEffect(() => {
         const canvas = document.getElementById("c") as HTMLCanvasElement;
@@ -27,6 +28,8 @@ export function useSceneSetup(): UseSceneSetupResult {
         // 루프 id 는 이 실행 안의 변수로 두어 정리가 항상 자기 루프를 멈추게 한다.
         let cancelled = false;
         let animationId: number | null = null;
+        // 정리되면 받던 요청도 멈춘다 (개발 모드에서 정리된 첫 실행이 scene.bin 을 끝까지 받지 않도록)
+        const abort = new AbortController();
 
         const {scene, camera, renderer} = initialSetup(canvas);
         const controls = createOrbitControls(camera, renderer.domElement);
@@ -37,7 +40,7 @@ export function useSceneSetup(): UseSceneSetupResult {
 
         loadGLTFModel("/assets/scene.gltf", (progress) => {
             if (!cancelled) setLoadingProgress(progress);
-        })
+        }, abort.signal)
             .then(({model, animations}) => {
                 if (cancelled) return;
                 scene.add(model);
@@ -61,7 +64,9 @@ export function useSceneSetup(): UseSceneSetupResult {
                 animate();
             })
             .catch((error) => {
-                if (!cancelled) console.error("모델 로드 실패:", error);
+                if (cancelled) return;
+                console.error("모델 로드 실패:", error);
+                setHasLoadError(true);
             });
 
         // 리사이즈 핸들러. 시야각은 건드리지 않는다(정류장마다 카메라 장치가 정한다).
@@ -80,6 +85,7 @@ export function useSceneSetup(): UseSceneSetupResult {
         // 클린업
         return () => {
             cancelled = true;
+            abort.abort();
             window.removeEventListener('resize', handleResize);
             if (animationId !== null) {
                 cancelAnimationFrame(animationId);
@@ -95,6 +101,7 @@ export function useSceneSetup(): UseSceneSetupResult {
         controlsRef,
         sceneRef,
         loadingProgress,
-        isLoadingComplete
+        isLoadingComplete,
+        hasLoadError
     };
 }

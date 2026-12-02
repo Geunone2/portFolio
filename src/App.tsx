@@ -5,7 +5,7 @@ import {useStops} from "./hooks/useStops.ts";
 
 function App() {
     // 씬 초기화
-    const {canvasRef, cameraRef, controlsRef, sceneRef, loadingProgress, isLoadingComplete} = useSceneSetup();
+    const {canvasRef, cameraRef, controlsRef, sceneRef, loadingProgress, isLoadingComplete, hasLoadError} = useSceneSetup();
 
     // 정류장·프로젝트 상태와 카메라 이동 (입장 포함)
     const {entered, enter, rigRef, selectProject, stepProject, stepStop, leaveProject} = useStops({sceneRef, cameraRef, controlsRef});
@@ -19,6 +19,7 @@ function App() {
                 <LoadingScreen
                     progress={loadingProgress}
                     isComplete={isLoadingComplete}
+                    error={hasLoadError}
                     onEnter={enter}
                 />
             )}
