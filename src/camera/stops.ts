@@ -133,3 +133,8 @@ export const PROJECT_FRAMES: Readonly<Record<ProjectKey, ProjectFrame>> = {
         fallbackView: {position: new THREE.Vector3(4.82, 1.52, -0.34), lookAt: new THREE.Vector3(4.82, 1.52, 1.66)},
     },
 };
+
+/** 액자 메시 이름으로 프로젝트를 찾는다. (클릭/호버로 액자를 고를 때) */
+export const PROJECT_BY_MESH: ReadonlyMap<string, ProjectKey> = new Map(
+    PROJECT_ORDER.flatMap((key) => PROJECT_FRAMES[key].frameMeshes.map((meshName) => [meshName, key] as const)),
+);
