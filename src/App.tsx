@@ -1,4 +1,3 @@
-import './App.css'
 import {useState} from "react";
 import CategoryNav from "./components/ui/CategoryNav.tsx";
 import {CAMERA_PRESETS} from "./camera/categoryCamera.ts";
