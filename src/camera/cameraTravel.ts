@@ -17,10 +17,11 @@ const MIN_TRAVEL_SECONDS = 1.4;
 /** 이동 시간의 상한(초). (프로젝트 이동) */
 const MAX_TRAVEL_SECONDS = 5;
 /**
- * 정류장 이동 시간의 상한(초). 이 값이 없으면 가장 먼 이동(시작 ↔ 끝, 27m)이 4.7초 걸린다.
+ * 정류장 이동 시간의 상한(초). 이 값이 없으면 가장 먼 이동(시작 ↔ 끝, 27.3m)이 4.65초 걸리므로
+ * 4.5초에서는 그 이동만 줄어든다. (3초로 두면 먼 이동 6개 구간이 줄지만 최고 속도가 12m/s 까지 올라 너무 빨랐다.)
  * 가속·감속 시간(2 × STOP_RAMP_SECONDS)보다 커야 한다.
  */
-const MAX_STOP_TRAVEL_SECONDS = 3;
+const MAX_STOP_TRAVEL_SECONDS = 4.5;
 /** 회전 시간: 기본 0.6초 + 라디안당 0.35초 (180° ≈ 1.7초) */
 const TURN_BASE_SECONDS = 0.6;
 const TURN_SECONDS_PER_RADIAN = 0.35;
