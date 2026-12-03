@@ -16,6 +16,7 @@ export function useSceneSetup(): UseSceneSetupResult {
     const [loadingProgress, setLoadingProgress] = useState(0);
     const [isLoadingComplete, setIsLoadingComplete] = useState(false);
     const [hasLoadError, setHasLoadError] = useState(false);
+    const [isContextLost, setIsContextLost] = useState(false);
 
     useEffect(() => {
         const canvas = document.getElementById("c") as HTMLCanvasElement;
@@ -37,6 +38,16 @@ export function useSceneSetup(): UseSceneSetupResult {
         cameraRef.current = camera;
         controlsRef.current = controls;
         sceneRef.current = scene;
+
+        // 그래픽 컨텍스트가 끊기면(모바일의 백그라운드 전환·메모리 부족 등) 안내를 보여주고, 복구되면 숨긴다.
+        // 복구 자체는 three 가 한다. preventDefault 를 해야 브라우저가 컨텍스트를 되살려 준다.
+        const handleContextLost = (event: Event) => {
+            event.preventDefault();
+            setIsContextLost(true);
+        };
+        const handleContextRestored = () => setIsContextLost(false);
+        canvas.addEventListener("webglcontextlost", handleContextLost);
+        canvas.addEventListener("webglcontextrestored", handleContextRestored);
 
         loadGLTFModel("/assets/scene.gltf", (progress) => {
             if (!cancelled) setLoadingProgress(progress);
@@ -87,6 +98,8 @@ export function useSceneSetup(): UseSceneSetupResult {
             cancelled = true;
             abort.abort();
             window.removeEventListener('resize', handleResize);
+            canvas.removeEventListener("webglcontextlost", handleContextLost);
+            canvas.removeEventListener("webglcontextrestored", handleContextRestored);
             if (animationId !== null) {
                 cancelAnimationFrame(animationId);
             }
@@ -102,6 +115,7 @@ export function useSceneSetup(): UseSceneSetupResult {
         sceneRef,
         loadingProgress,
         isLoadingComplete,
-        hasLoadError
+        hasLoadError,
+        isContextLost
     };
 }

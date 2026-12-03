@@ -39,4 +39,6 @@ export interface UseSceneSetupResult {
     isLoadingComplete: boolean;
     /** 모델을 불러오지 못했다 (로딩 화면이 실패 상태를 보여준다) */
     hasLoadError: boolean;
+    /** 그래픽 컨텍스트가 끊겼다 (webglcontextlost ~ webglcontextrestored 사이). three 가 복구를 시도하는 동안 안내를 보여준다 */
+    isContextLost: boolean;
 }

@@ -1,12 +1,14 @@
 import {useState} from "react";
 import AboutCard from "./components/ui/AboutCard.tsx";
 import ContactFrame from "./components/ui/ContactFrame.tsx";
+import ContextLostNotice from "./components/ui/ContextLostNotice.tsx";
 import Credits from "./components/ui/Credits.tsx";
 import HomeHero from "./components/ui/HomeHero.tsx";
 import HoverChip from "./components/ui/HoverChip.tsx";
 import LoadingScreen from "./components/ui/LoadingScreen.tsx";
 import MenuBar from "./components/ui/MenuBar.tsx";
 import ProjectCard from "./components/ui/ProjectCard.tsx";
+import SceneErrorBoundary from "./components/ui/SceneErrorBoundary.tsx";
 import StopHint from "./components/ui/StopHint.tsx";
 import SummaryScreen from "./components/ui/SummaryScreen.tsx";
 import {useSceneSetup} from "./hooks/useSceneSetup.ts";
@@ -18,7 +20,7 @@ import {isWebGLAvailable} from "./utils/webgl.ts";
 /** 3D 갤러리: 씬 초기화, 입력, 정류장 이동과 화면 UI */
 function Gallery() {
     // 씬 초기화
-    const {canvasRef, cameraRef, controlsRef, sceneRef, loadingProgress, isLoadingComplete, hasLoadError} = useSceneSetup();
+    const {canvasRef, cameraRef, controlsRef, sceneRef, loadingProgress, isLoadingComplete, hasLoadError, isContextLost} = useSceneSetup();
 
     // 정류장·프로젝트 상태와 카메라 이동 (입장 포함)
     const {entered, enter, stop, project, placement, settled, cardVisible, endRect, rigRef, goTo, selectProject, stepProject, stepStop, leaveProject} = useStops({sceneRef, cameraRef, controlsRef});
@@ -29,6 +31,7 @@ function Gallery() {
 
     return (
         <>
+            {isContextLost && <ContextLostNotice />}
             {!entered && (
                 <LoadingScreen
                     progress={loadingProgress}
@@ -62,10 +65,16 @@ function Gallery() {
     );
 }
 
-/** 3D(WebGL)를 쓸 수 있으면 갤러리를, 아니면 3D 없이 보는 요약 화면을 보여준다. */
+/** 3D(WebGL)를 쓸 수 있으면 갤러리를, 아니면(또는 갤러리가 시작하지 못하면) 3D 없이 보는 요약 화면을 보여준다. */
 function App() {
     const [webglAvailable] = useState(isWebGLAvailable);
-    return webglAvailable ? <Gallery /> : <SummaryScreen />;
+    return webglAvailable ? (
+        <SceneErrorBoundary>
+            <Gallery />
+        </SceneErrorBoundary>
+    ) : (
+        <SummaryScreen />
+    );
 }
 
 export default App
