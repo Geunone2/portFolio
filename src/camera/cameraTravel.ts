@@ -2,9 +2,10 @@
  * 카메라 이동 시간 모델
  *
  * 두 가지 이동이 있다.
- * - 정류장 간 이동(stop): 시작 → 입구 이동의 가속과 최고 속도를 모든 정류장 이동에 그대로 쓴다.
+ * - 정류장 간 이동(stop): 시작 → 입구 이동의 가속과 최고 속도를 정류장 이동에 그대로 쓴다.
  *   (가속 0.75초 → 최고 속도 → 감속 0.75초. 거리가 길면 최고 속도로 달리는 구간만 늘어난다.)
  *   예전에는 시간만 거리에 비례해 늘려서, 긴 이동일수록 출발이 느리게 느껴졌다.
+ *   아주 먼 이동은 MAX_STOP_TRAVEL_SECONDS 를 넘지 않도록 최고 속도만 높인다. (가속·감속 시간은 그대로)
  * - 프로젝트 이동(project): 이동 시간 = 거리 ÷ 평균 속도. 짧은 이동은 최소 시간 아래로,
  *   많이 도는 이동은 회전 시간 아래로 줄이지 않고, 아주 긴 이동은 상한을 넘기지 않는다.
  */
@@ -13,11 +14,13 @@
 export const DEFAULT_TRAVEL_SPEED = 3.5;
 /** 이동 시간의 하한(초). 가까운 이동도 이 정도는 걸려야 이동으로 읽힌다. (프로젝트 이동) */
 const MIN_TRAVEL_SECONDS = 1.4;
-/**
- * 이동 시간의 상한(초). (프로젝트 이동)
- * 정류장 이동은 최고 속도로 달리는 구간만 늘어나므로 가장 긴 27m(시작 ↔ 끝)도 4.7초라 상한이 필요 없다.
- */
+/** 이동 시간의 상한(초). (프로젝트 이동) */
 const MAX_TRAVEL_SECONDS = 5;
+/**
+ * 정류장 이동 시간의 상한(초). 이 값이 없으면 가장 먼 이동(시작 ↔ 끝, 27m)이 4.7초 걸린다.
+ * 가속·감속 시간(2 × STOP_RAMP_SECONDS)보다 커야 한다.
+ */
+const MAX_STOP_TRAVEL_SECONDS = 3;
 /** 회전 시간: 기본 0.6초 + 라디안당 0.35초 (180° ≈ 1.7초) */
 const TURN_BASE_SECONDS = 0.6;
 const TURN_SECONDS_PER_RADIAN = 0.35;
@@ -61,15 +64,24 @@ interface StopTravelPlan {
  * 정류장 간 이동 계획. 가속·감속 시간은 항상 STOP_RAMP_SECONDS, 최고 속도는 평균 속도의 2배다.
  * 거리가 가속+감속에 필요한 거리(최고 속도 × 가속 시간)보다 짧으면 최고 속도까지 오르지 못하고 바로 감속한다.
  * 기준 이동(시작 → 입구, 5.3m)은 평균 3.5m/s에서 예전 power1.inOut 과 같다.
+ * 이렇게 계산한 시간이 MAX_STOP_TRAVEL_SECONDS 를 넘는 먼 이동은 가속·감속 시간을 그대로 두고 최고 속도만 높여
+ * 상한에 맞춘다. 상한 이하인 이동은 위 계산 그대로다.
  */
 export function stopTravelPlan(distance: number, averageSpeed: number): StopTravelPlan {
     const total = Math.max(distance, 1e-6);
     const peak = PEAK_SPEED_FACTOR * Math.max(averageSpeed, 0.1);
-    const accel = peak / STOP_RAMP_SECONDS;
-    const ramp = Math.min(STOP_RAMP_SECONDS, Math.sqrt(total / accel));
-    const topSpeed = accel * ramp;
+    let accel = peak / STOP_RAMP_SECONDS;
+    let ramp = Math.min(STOP_RAMP_SECONDS, Math.sqrt(total / accel));
+    let topSpeed = accel * ramp;
+    let cruiseSeconds = Math.max(total - accel * ramp * ramp, 0) / topSpeed;
+    if (2 * ramp + cruiseSeconds > MAX_STOP_TRAVEL_SECONDS) {
+        // 거리 = 최고 속도 × (가속 시간 + 등속 시간) 이므로 등속 시간을 상한에서 정하고 최고 속도를 거꾸로 구한다.
+        ramp = STOP_RAMP_SECONDS;
+        cruiseSeconds = MAX_STOP_TRAVEL_SECONDS - 2 * ramp;
+        topSpeed = total / (ramp + cruiseSeconds);
+        accel = topSpeed / ramp;
+    }
     const rampDistance = 0.5 * accel * ramp * ramp;
-    const cruiseSeconds = Math.max(total - 2 * rampDistance, 0) / topSpeed;
     const seconds = 2 * ramp + cruiseSeconds;
     const ease = (x: number) => {
         if (x <= 0) return 0;
