@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import type {Stop, Waypoint} from "../../camera/stops.ts";
+import {worksWaypoint} from "../../data/navigation.ts";
 import {HOME_GREETING, HOME_TAGLINE_LINES, ROLE} from "../../data/siteCopy.ts";
 
 interface HomeHeroProps {
@@ -68,7 +69,7 @@ export default function HomeHero({stop, settled, stacked, onGoTo}: HomeHeroProps
                         <button
                             type="button"
                             tabIndex={visible ? 0 : -1}
-                            onClick={() => onGoTo("entrance")}
+                            onClick={() => onGoTo(worksWaypoint(stacked))}
                             className={`rounded-full bg-accent px-6 py-3 font-display text-base font-semibold text-ink-900 transition hover:brightness-110 ${BUTTON_FOCUS}`}
                         >
                             Works

@@ -1,9 +1,11 @@
 import {isFixedView} from "../../camera/stopComposition.ts";
 import type {Stop} from "../../camera/stops.ts";
-import {DRAG_HINT, NAV_HINT} from "../../data/siteCopy.ts";
+import {DRAG_HINT, NAV_HINT, STACKED_DRAG_HINT} from "../../data/siteCopy.ts";
 
 interface StopHintProps {
     stop: Stop;
+    /** 세로·모바일 화면: 가운데(hub)에도 드래그 안내가 보인다 */
+    stacked: boolean;
     /** 카메라가 도착한 상태인지. 안내는 도착한 뒤에만 보인다. */
     settled: boolean;
 }
@@ -15,8 +17,8 @@ interface StopHintProps {
  * 윗줄이 없으면 아랫줄이 본문이 된다. 둘 다 없는 정류장과 프로젝트 화면에서는 그리지 않는다.
  * 모바일에서는 윗줄만 보이고(아랫줄은 휠·키보드가 있는 환경용), 시점이 고정된 정류장(끝)에서는 숨는다.
  */
-export default function StopHint({stop, settled}: StopHintProps) {
-    const drag = DRAG_HINT[stop];
+export default function StopHint({stop, stacked, settled}: StopHintProps) {
+    const drag = DRAG_HINT[stop] ?? (stacked ? STACKED_DRAG_HINT[stop] : undefined);
     const nav = NAV_HINT[stop];
     if (stop === "project" || !settled || (!drag && !nav)) return null;
 
