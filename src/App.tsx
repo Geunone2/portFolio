@@ -39,8 +39,8 @@ function Gallery() {
             )}
             {entered && (
                 <>
-                    <MenuBar stop={stop} onGoTo={goTo} />
-                    <StopHint stop={stop} settled={settled} />
+                    <MenuBar stop={stop} stacked={stacked} onGoTo={goTo} />
+                    <StopHint stop={stop} stacked={stacked} settled={settled} />
                     <HoverChip projectKey={hoverKey} />
                     <HomeHero stop={stop} settled={settled} stacked={stacked} onGoTo={goTo} />
                     {stop === "about" && <AboutCard stacked={stacked} visible={cardVisible} />}

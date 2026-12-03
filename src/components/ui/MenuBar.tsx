@@ -1,8 +1,10 @@
 import type {Stop, Waypoint} from "../../camera/stops.ts";
-import {NAV_ITEMS, NAV_WAYPOINT, STOP_NAV, sectionProgressOf} from "../../data/navigation.ts";
+import {NAV_ITEMS, STOP_NAV, navWaypoint, sectionProgressOf} from "../../data/navigation.ts";
 
 interface MenuBarProps {
     stop: Stop;
+    /** 세로·모바일 화면: Works 가 입구 대신 가운데로 간다 */
+    stacked: boolean;
     /** 메뉴 항목을 눌렀을 때 정류장으로 이동 */
     onGoTo: (waypoint: Waypoint) => void;
 }
@@ -14,7 +16,7 @@ interface MenuBarProps {
  * 오른쪽에 Works 구간의 진행 표시("01 / 03")가 붙는다(모바일은 숨김).
  * 모바일에서는 오른쪽 위 Credits 자리를 비워 두고 가로로 스크롤된다.
  */
-export default function MenuBar({stop, onGoTo}: MenuBarProps) {
+export default function MenuBar({stop, stacked, onGoTo}: MenuBarProps) {
     const activeNav = STOP_NAV[stop];
     const progress = sectionProgressOf(stop);
 
@@ -29,7 +31,7 @@ export default function MenuBar({stop, onGoTo}: MenuBarProps) {
                     key={item}
                     type="button"
                     aria-current={item === activeNav ? "location" : undefined}
-                    onClick={() => onGoTo(NAV_WAYPOINT[item])}
+                    onClick={() => onGoTo(navWaypoint(item, stacked))}
                     className={`border-b-2 px-4 py-2 font-display text-base font-semibold tracking-wide transition-colors
                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50
                         mobile:px-3 mobile:text-sm max-[359px]:px-2! ${

@@ -4,8 +4,20 @@ import type {Stop, Waypoint} from "../camera/stops.ts";
 export const NAV_ITEMS = ["Home", "About", "Works", "Contact"] as const;
 type NavItem = (typeof NAV_ITEMS)[number];
 
-/** 메뉴 항목을 누르면 가는 정류장. Works 는 구간의 첫 정류장인 입구로 간다. */
-export const NAV_WAYPOINT: Record<NavItem, Waypoint> = {Home: "start", About: "about", Works: "entrance", Contact: "end"};
+const NAV_WAYPOINT: Record<NavItem, Waypoint> = {Home: "start", About: "about", Works: "entrance", Contact: "end"};
+
+/**
+ * Works 가 가는 정류장. 구간의 첫 정류장인 입구로 가지만, 세로·모바일 화면(stacked)은 가로 시야가 좁아
+ * 입구에서는 액자가 거의 보이지 않으므로 통로 가운데(hub)에 서서 드래그로 둘러보게 한다.
+ */
+export function worksWaypoint(stacked: boolean): Waypoint {
+    return stacked ? "hub" : "entrance";
+}
+
+/** 메뉴 항목을 누르면 가는 정류장 */
+export function navWaypoint(item: NavItem, stacked: boolean): Waypoint {
+    return item === "Works" ? worksWaypoint(stacked) : NAV_WAYPOINT[item];
+}
 
 /** 메뉴 강조는 지금 있는 정류장이 속한 항목을 따른다. (프로젝트 화면도 Works) */
 export const STOP_NAV: Record<Stop, NavItem> = {

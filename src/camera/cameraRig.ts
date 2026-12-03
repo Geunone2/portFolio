@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import type {FrameSpec} from "./projectComposition.ts";
-import {composeProjectView} from "./projectComposition.ts";
+import {composeProjectView, isStackedLayout} from "./projectComposition.ts";
 import {
     composeStopView,
     composedSpecOf,
@@ -99,9 +99,13 @@ export function createCameraRig({scene, camera, controls}: CameraRigDeps, events
         // 도착 시선: 프로젝트에서 나오면 들어왔던 정류장(입구/가운데/길목 끝)으로 돌아가 방금 본 액자 쪽을 바라본다.
         // 그 밖의 이동은 진행 방향을 보며 도착한다: 앞으로(시작 → 끝, -x) 갈 때는 안쪽 -x, 뒤로(끝 → 시작, +x) 갈 때는 입구 쪽 +x.
         // (시작/끝은 정해진 시선) 뒤로 갈 때는 끝에서 돌아서 입구 쪽을 보며 앞으로 걷는다. (뒷걸음질 아님)
+        // 세로·모바일 화면의 가운데(hub)는 앞으로 갈 때도 액자 쪽(+x)을 보며 도착한다. 가로 시야가 좁아 안쪽(-x)을 보면
+        // 액자 3개가 모두 등 뒤라 아무것도 보이지 않기 때문이다. (Works 가 이 화면에서는 가운데로 간다)
         let facing: THREE.Vector3 | undefined;
         if (current === "project" && frameCenter && next !== "start" && next !== "end" && next !== "about") {
             facing = new THREE.Vector3(frameCenter.x - WAYPOINT_X[next], 0, frameCenter.z - CORRIDOR_AXIS_Z).normalize();
+        } else if (next === "hub" && isStackedLayout(currentViewport())) {
+            facing = new THREE.Vector3(1, 0, 0);
         } else if (!isComposedStop(next) && viewFor(next).position.x > camera.position.x) {
             facing = new THREE.Vector3(1, 0, 0);
         }
