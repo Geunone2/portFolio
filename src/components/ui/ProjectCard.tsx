@@ -21,7 +21,7 @@ interface ProjectCardProps {
 }
 
 /**
- * 프로젝트 카드 (이름, 기간·팀, 요약, 주요 기능, 기술 스택, 포트폴리오·GitHub·서비스 링크)
+ * 프로젝트 카드 (이름, 기간·팀, 요약, 내가 한 일, 기술 스택, 포트폴리오·GitHub·서비스 링크)
  *
  * 링크는 "포트폴리오 보기"만 글자가 있는 주 버튼이고, GitHub·서비스는 아이콘 버튼이다(카드 영역을 덜 차지하도록. aria-label·title 로 이름을 알린다).
  *
@@ -84,14 +84,19 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
 
             <p className="mt-4 text-base font-medium leading-snug mobile:text-lg">{work.summary}</p>
 
+            {/* 목록 이름은 ul 의 aria-label 이 맡으므로 눈에 보이는 제목은 스크린리더가 한 번 더 읽지 않게 숨긴다 */}
+            <p aria-hidden="true" className={`mt-4 font-display text-sm font-semibold tracking-[0.1em] mobile:text-xs ${CARD_TEXT.sub}`}>
+                내가 한 일
+            </p>
             <ul
-                className={`mt-3 space-y-2 leading-relaxed ${stacked ? "text-sm" : ""}`}
+                aria-label="내가 한 일"
+                className={`mt-2 space-y-2 leading-relaxed ${stacked ? "text-sm" : ""}`}
                 style={stacked ? undefined : {fontSize: `${SIDE_TEXT_REM}rem`}}
             >
-                {work.points.map((point) => (
-                    <li key={point} className="flex gap-3">
+                {work.contributions.map((item) => (
+                    <li key={item} className="flex gap-3">
                         <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        <span>{point}</span>
+                        <span>{item}</span>
                     </li>
                 ))}
             </ul>
