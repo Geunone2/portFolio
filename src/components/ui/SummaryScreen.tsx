@@ -8,7 +8,7 @@ const LINK_FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus
 
 /**
  * 3D 없이 보는 요약 화면. 이 브라우저에서 3D(WebGL)를 쓸 수 없을 때 장면 대신 보여준다.
- * 안내 한 줄과 이름·직무·한 줄 소개, 프로젝트 3개(이름은 GitHub 링크, 요약), 연락처(Email → GitHub)만 담은 한 화면이다.
+ * 안내 한 줄과 이름·직무·한 줄 소개, 프로젝트 3개(이름은 GitHub 링크, 요약, 포트폴리오 링크), 연락처(Email → GitHub)만 담은 한 화면이다.
  */
 export default function SummaryScreen() {
     return (
@@ -37,6 +37,14 @@ export default function SummaryScreen() {
                                     {WORKS[key].name}
                                 </a>
                                 <p className="mt-1 text-sm text-ink-500">{WORKS[key].summary}</p>
+                                <a
+                                    href={WORKS[key].portfolio}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`mt-1 inline-block text-sm underline underline-offset-4 ${LINK_FOCUS}`}
+                                >
+                                    포트폴리오 보기
+                                </a>
                             </li>
                         ))}
                     </ul>
