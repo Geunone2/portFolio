@@ -1,4 +1,6 @@
-import {FaArrowLeft, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaFileAlt, FaGithub} from "react-icons/fa";
+import {ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, FileText, Globe} from "lucide-react";
+// GitHub 로고는 lucide-react 가 v1 에서 브랜드 아이콘을 뺐으므로 react-icons 를 그대로 쓴다.
+import {FaGithub} from "react-icons/fa";
 import type {CardSide} from "../../camera/projectComposition.ts";
 import {PROJECT_ORDER, type ProjectKey} from "../../camera/stops.ts";
 import {WORKS} from "../../data/works.ts";
@@ -20,6 +22,8 @@ interface ProjectCardProps {
 
 /**
  * 프로젝트 카드 (이름, 기간·팀, 요약, 주요 기능, 기술 스택, 포트폴리오·GitHub·서비스 링크)
+ *
+ * 링크는 "포트폴리오 보기"만 글자가 있는 주 버튼이고, GitHub·서비스는 아이콘 버튼이다(카드 영역을 덜 차지하도록. aria-label·title 로 이름을 알린다).
  *
  * 제목 옆에서 이전/다음 프로젝트(처음과 끝에서는 비활성), 오른쪽 위 뒤로가기 버튼과 Esc 안내(가로 화면만).
  * 글자 크기 규칙은 About 카드와 같다. 다른 프로젝트로 바뀌면 `key` 로 새로 그려 스크롤이 맨 위에서 시작한다.
@@ -50,7 +54,7 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
                                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900
                                         disabled:pointer-events-none disabled:opacity-30`}
                                 >
-                                    {delta < 0 ? <FaChevronLeft /> : <FaChevronRight />}
+                                    {delta < 0 ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                                 </button>
                             );
                         })}
@@ -66,7 +70,7 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
                         className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors ${CARD_TEXT.back}
                             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900`}
                     >
-                        <FaArrowLeft />
+                        <ArrowLeft className="h-4 w-4" />
                     </button>
                     {/* 키보드 안내는 카드가 옆에 서는 가로 화면에서만 보인다 */}
                     {!stacked && <kbd className={`font-display text-xs font-semibold ${CARD_TEXT.sub}`}>Esc</kbd>}
@@ -100,40 +104,41 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
                 ))}
             </ul>
 
-            <div className="mt-4 flex flex-wrap gap-3">
-                {/* 포트폴리오 사이트(수치·문제 해결 글)로 이어 주는 것이 이 카드의 주 목적이라 주 버튼으로 맨 앞에 둔다 */}
+            <div className="mt-4 flex flex-wrap items-center gap-3 mobile:gap-2">
+                {/* 포트폴리오 사이트(수치·문제 해결 글)로 이어 주는 것이 이 카드의 주 목적이라 글자가 있는 주 버튼으로 맨 앞에 둔다 */}
                 <a
                     href={work.portfolio}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${CARD_TEXT.primary}
+                    className={`inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold transition mobile:px-4 ${CARD_TEXT.primary}
                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900`}
                 >
-                    <FaFileAlt />
+                    <FileText className="h-4 w-4" />
                     포트폴리오 보기
-                    <FaExternalLinkAlt className="text-xs" />
+                    <ExternalLink className="h-3.5 w-3.5" />
                 </a>
                 <a
                     href={work.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${CARD_TEXT.secondary}
+                    aria-label="GitHub에서 보기"
+                    title="GitHub에서 보기"
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition ${CARD_TEXT.secondary}
                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900`}
                 >
-                    <FaGithub />
-                    GitHub에서 보기
-                    <FaExternalLinkAlt className="text-xs" />
+                    <FaGithub className="h-5 w-5" aria-hidden="true" />
                 </a>
                 {work.demo && (
                     <a
                         href={work.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${CARD_TEXT.secondary}
+                        aria-label="서비스 보기"
+                        title="서비스 보기"
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition ${CARD_TEXT.secondary}
                             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900`}
                     >
-                        서비스 보기
-                        <FaExternalLinkAlt className="text-xs" />
+                        <Globe className="h-5 w-5" />
                     </a>
                 )}
             </div>
