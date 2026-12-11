@@ -7,6 +7,9 @@ import {WORKS} from "../../data/works.ts";
 import Card from "./Card.tsx";
 import {CARD_TEXT, SIDE_TEXT_REM} from "./cardStyle.ts";
 
+/** 이전/다음 버튼 안의 화살표. 터치에서는 버튼이 커지므로 같이 키운다. */
+const ARROW_ICON = "h-4 w-4 pointer-coarse:h-5 pointer-coarse:w-5";
+
 interface ProjectCardProps {
     projectKey: ProjectKey;
     /** 카드가 서는 쪽: 액자가 걸린 벽의 반대쪽 */
@@ -26,6 +29,7 @@ interface ProjectCardProps {
  * 링크는 "포트폴리오 보기"만 글자가 있는 주 버튼이고, GitHub·서비스는 아이콘 버튼이다(카드 영역을 덜 차지하도록. aria-label·title 로 이름을 알린다).
  *
  * 제목 옆에서 이전/다음 프로젝트(처음과 끝에서는 비활성), 오른쪽 위 뒤로가기 버튼과 Esc 안내(가로 화면만).
+ * 이 버튼들은 터치 기기(pointer: coarse)에서만 44px 로 커진다. (마우스에서는 그대로. 링크 버튼은 항상 44px)
  * 글자 크기 규칙은 About 카드와 같다. 다른 프로젝트로 바뀌면 `key` 로 새로 그려 스크롤이 맨 위에서 시작한다.
  */
 export default function ProjectCard({projectKey, side, stacked, visible, onStep, onLeave}: ProjectCardProps) {
@@ -37,7 +41,7 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <div className="flex items-center gap-2">
-                        <p className={`font-display text-sm font-semibold uppercase lining-nums tracking-[0.2em] mobile:text-xs ${CARD_TEXT.sub}`}>
+                        <p className={`whitespace-nowrap font-display text-sm font-semibold uppercase lining-nums tracking-[0.2em] mobile:text-xs ${CARD_TEXT.sub}`}>
                             Works · {String(position + 1).padStart(2, "0")} / {String(PROJECT_ORDER.length).padStart(2, "0")}
                         </p>
                         {([-1, 1] as const).map((delta) => {
@@ -50,11 +54,11 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
                                     aria-label={delta < 0 ? "이전 프로젝트" : "다음 프로젝트"}
                                     title={neighbor ? `${delta < 0 ? "이전" : "다음"}: ${WORKS[neighbor].name} (${delta < 0 ? "←" : "→"})` : undefined}
                                     onClick={() => onStep(delta)}
-                                    className={`flex h-7 w-7 items-center justify-center rounded-full text-xs transition-colors ${CARD_TEXT.back}
+                                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs transition-colors pointer-coarse:h-11 pointer-coarse:w-11 ${CARD_TEXT.back}
                                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900
                                         disabled:pointer-events-none disabled:opacity-30`}
                                 >
-                                    {delta < 0 ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                    {delta < 0 ? <ChevronLeft className={ARROW_ICON} /> : <ChevronRight className={ARROW_ICON} />}
                                 </button>
                             );
                         })}
@@ -67,7 +71,7 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
                         aria-label="뒤로가기"
                         title="뒤로가기 (Esc)"
                         onClick={onLeave}
-                        className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors ${CARD_TEXT.back}
+                        className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors pointer-coarse:h-11 pointer-coarse:w-11 ${CARD_TEXT.back}
                             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900`}
                     >
                         <ArrowLeft className="h-4 w-4" />
