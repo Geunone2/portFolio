@@ -1,5 +1,8 @@
 import type {ProjectKey} from "../camera/stops.ts";
 
+/** 이력서·포트폴리오 사이트. 프로젝트별 개요 글은 `${PORTFOLIO_SITE}/portfolio/<프로젝트>` 에 있다. */
+const PORTFOLIO_SITE = "https://geunone2.github.io";
+
 /** 프로젝트 카드 하나의 문구. 액자 메시와 시점은 camera/stops.ts 에 있다. */
 interface WorkInfo {
     name: string;
@@ -10,6 +13,8 @@ interface WorkInfo {
     stack: readonly string[];
     github: string;
     demo?: string;
+    /** 포트폴리오 사이트의 프로젝트 개요 페이지 (문제 해결 글로 이어진다) */
+    portfolio: string;
 }
 
 /**
@@ -31,6 +36,7 @@ export const WORKS: Record<ProjectKey, WorkInfo> = {
         ],
         stack: ["React", "TypeScript", "Electron", "Vite", "Tailwind CSS", "Zustand", "zod", "i18next"],
         github: "https://github.com/PRE-K3PA/cavac-kiosk-game",
+        portfolio: `${PORTFOLIO_SITE}/portfolio/cavac`,
     },
     reboot: {
         name: "RE:BOOT",
@@ -46,6 +52,7 @@ export const WORKS: Record<ProjectKey, WorkInfo> = {
         stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "React Hook Form", "Zod", "MSW", "Storybook"],
         github: "https://github.com/Re-bootWorks/Reboot",
         demo: "https://reboot-codeit.vercel.app/",
+        portfolio: `${PORTFOLIO_SITE}/portfolio/reboot`,
     },
     nextFrame: {
         name: "NextFrame",
@@ -60,5 +67,6 @@ export const WORKS: Record<ProjectKey, WorkInfo> = {
         ],
         stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "Zustand", "Jest", "MSW", "Toss Payments SDK"],
         github: "https://github.com/next-frame-lab/uiux-server",
+        portfolio: `${PORTFOLIO_SITE}/portfolio/nextframe`,
     },
 };

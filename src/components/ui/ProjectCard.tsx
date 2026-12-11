@@ -1,4 +1,4 @@
-import {FaArrowLeft, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaGithub} from "react-icons/fa";
+import {FaArrowLeft, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaFileAlt, FaGithub} from "react-icons/fa";
 import type {CardSide} from "../../camera/projectComposition.ts";
 import {PROJECT_ORDER, type ProjectKey} from "../../camera/stops.ts";
 import {WORKS} from "../../data/works.ts";
@@ -19,7 +19,7 @@ interface ProjectCardProps {
 }
 
 /**
- * 프로젝트 카드 (이름, 기간·팀, 요약, 주요 기능, 기술 스택, GitHub·서비스 링크)
+ * 프로젝트 카드 (이름, 기간·팀, 요약, 주요 기능, 기술 스택, 포트폴리오·GitHub·서비스 링크)
  *
  * 제목 옆에서 이전/다음 프로젝트(처음과 끝에서는 비활성), 오른쪽 위 뒤로가기 버튼과 Esc 안내(가로 화면만).
  * 글자 크기 규칙은 About 카드와 같다. 다른 프로젝트로 바뀌면 `key` 로 새로 그려 스크롤이 맨 위에서 시작한다.
@@ -101,11 +101,23 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
             </ul>
 
             <div className="mt-4 flex flex-wrap gap-3">
+                {/* 포트폴리오 사이트(수치·문제 해결 글)로 이어 주는 것이 이 카드의 주 목적이라 주 버튼으로 맨 앞에 둔다 */}
+                <a
+                    href={work.portfolio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${CARD_TEXT.primary}
+                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900`}
+                >
+                    <FaFileAlt />
+                    포트폴리오 보기
+                    <FaExternalLinkAlt className="text-xs" />
+                </a>
                 <a
                     href={work.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${CARD_TEXT.primary}
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${CARD_TEXT.secondary}
                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900`}
                 >
                     <FaGithub />
