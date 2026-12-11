@@ -21,15 +21,17 @@ interface WorkInfo {
 /**
  * 프로젝트 3개 (최신순: 복도에서 액자를 만나는 순서대로 배정).
  * 카드 본문(contributions)은 이력서·포트폴리오 사이트(PORTFOLIO_SITE)의 "내가 한 일" 문장(claims)을 줄인 것이다. (사용자 결정 2026-12-11)
- * 줄일 때 수치와 조건(예: "테스트한 PC 1대 기준")은 빼지 않는다. 링크는 사이트와 같은 값을 쓴다.
- * 요약·기술 스택은 각 GitHub README / package.json 에 공개된 내용(기획 확정 2026-11-27), 기간과 팀 구성은 이력서 기준 값이다.
+ * 줄일 때 수치와 조건(예: "테스트한 PC 1대 기준")은 빼지 않는다.
+ * 요약·팀·기간은 사이트와 글자 그대로 같고, 기술 스택은 항목·순서가 같다(표기는 카드의 기존 표기). 링크도 사이트 값이다.
+ * (사용자 결정 2026-12-11. 이전에는 요약·스택을 GitHub README 에서 가져왔다)
+ * 사이트에 없는 값은 RE:BOOT 의 서비스 링크(demo)뿐이다. 값이 바뀌면 사이트(src/content/site.ts)를 먼저 고친다.
  */
 export const WORKS: Record<ProjectKey, WorkInfo> = {
     cavac: {
         name: "CAVAC",
-        period: "2026.09 – 2026.11",
-        team: "FE 4 · BE 1",
-        summary: "중앙백신연구소 전시 부스에서 관람객이 터치로 즐기는 오프라인 키오스크 게임입니다.",
+        period: "2026.09 ~ 2026.11",
+        team: "FE 4명, BE 1명",
+        summary: "중앙백신연구소 전시 부스용 게임 키오스크 앱",
         contributions: [
             "실행 지연을 단계별로 측정해 압축 해제가 전체 지연의 약 97%임을 확인하고, 압축 해제 리소스를 재사용하도록 개선해 재실행 시간 약 81% 단축 (2.64초 → 0.5초, Windows PC 1대 기준)",
             "백신 항원 수정·카드 제품 12칸 편집 규칙을 순수 함수로 분리하고 테스트와 함께 작성 (규칙 테스트 153개)",
@@ -43,9 +45,9 @@ export const WORKS: Record<ProjectKey, WorkInfo> = {
     },
     reboot: {
         name: "RE:BOOT",
-        period: "2026.03 – 2026.05",
-        team: "FE 6",
-        summary: "관심사에 맞는 모임을 탐색하고 참여·개설·관리할 수 있는 커뮤니티형 모임 플랫폼입니다.",
+        period: "2026.03 ~ 2026.05",
+        team: "FE 6명",
+        summary: "관심사에 맞는 모임 및 게시판을 제공하는 커뮤니티형 모임 플랫폼",
         contributions: [
             "ESLint·Prettier·Husky와 이슈·PR 템플릿을 구성하고 Storybook 기반 컴포넌트 개발 환경 구축",
             "모임 상세 페이지의 초기 렌더에 필요한 API 4개를 서버에서 Prefetch하고, 섹션별 ErrorBoundary·Suspense로 참가자·리뷰·관련 모임 API 장애가 페이지 전체로 전파되지 않도록 설계",
@@ -59,9 +61,9 @@ export const WORKS: Record<ProjectKey, WorkInfo> = {
     },
     nextFrame: {
         name: "NextFrame",
-        period: "2025.05 – 2025.12",
-        team: "FE 2 · BE 2",
-        summary: "공연 일정 조회부터 좌석 선택, 결제, QR 티켓 발급까지 끊김 없이 제공하는 공연 좌석 예매 서비스입니다.",
+        period: "2025.05 ~ 2025.12",
+        team: "FE 2명, BE 2명",
+        summary: "좌석 예매 및 결제 서비스",
         contributions: [
             "좌석 병합·구역별 금액 계산·최대 4석 선택 훅 개발, 대기 화면·스케줄 ID 로드 오류 등 QA 이슈 해결",
             "파일마다 흩어진 fetch 호출을 제네릭 + 인증 옵션 + 상태코드→에러 타입 매핑 구조로 통합",
