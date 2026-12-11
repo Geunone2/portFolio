@@ -9,7 +9,8 @@ interface WorkInfo {
     period: string;
     team: string;
     summary: string;
-    points: readonly string[];
+    /** 내가 한 일. 포트폴리오 사이트의 담당·성과 문장을 줄인 것이다. (수치와 조건은 그대로 둔다) */
+    contributions: readonly string[];
     stack: readonly string[];
     github: string;
     demo?: string;
@@ -19,8 +20,9 @@ interface WorkInfo {
 
 /**
  * 프로젝트 3개 (최신순: 복도에서 액자를 만나는 순서대로 배정).
- * 카드 문구는 각 GitHub README / package.json 에 공개된 내용만 사용한다. (기획 확정 2026-11-27)
- * 기간과 팀 구성은 이력서 기준 값이다.
+ * 카드 본문(contributions)은 이력서·포트폴리오 사이트(PORTFOLIO_SITE)의 "내가 한 일" 문장(claims)을 줄인 것이다. (사용자 결정 2026-12-11)
+ * 줄일 때 수치와 조건(예: "테스트한 PC 1대 기준")은 빼지 않는다. 링크는 사이트와 같은 값을 쓴다.
+ * 요약·기술 스택은 각 GitHub README / package.json 에 공개된 내용(기획 확정 2026-11-27), 기간과 팀 구성은 이력서 기준 값이다.
  */
 export const WORKS: Record<ProjectKey, WorkInfo> = {
     cavac: {
@@ -28,11 +30,12 @@ export const WORKS: Record<ProjectKey, WorkInfo> = {
         period: "2026.09 – 2026.11",
         team: "FE 4 · BE 1",
         summary: "중앙백신연구소 전시 부스에서 관람객이 터치로 즐기는 오프라인 키오스크 게임입니다.",
-        points: [
-            "백신 제조 게임: 기억한 항원 중 필요한 것만 골라 백신을 완성합니다",
-            "카드 매치 게임: 제품 사진 카드의 위치를 기억해 짝을 맞춥니다",
-            "관리자 화면: 운영 게임, 제한 시간, 소리, 축종, 백신, 카드 제품을 현장에서 변경합니다",
-            "한국어와 영어를 지원하고 인터넷 없이 전체화면으로 동작합니다",
+        contributions: [
+            "실행 지연을 단계별로 측정해 압축 해제가 전체 지연의 약 97%임을 확인하고, 압축 해제 리소스를 재사용하도록 개선해 재실행 시간 약 81% 단축 (2.64초 → 0.5초, Windows PC 1대 기준)",
+            "백신 항원 수정·카드 제품 12칸 편집 규칙을 순수 함수로 분리하고 테스트와 함께 작성 (규칙 테스트 153개)",
+            "관리자 화면마다 중복되던 이미지 선택 로직을 공통 훅으로 통합해 축종·제품·백신 화면에서 재사용",
+            "팀원 PR 84건 중 62건의 코드 리뷰에 참여하고, 관리자 영역 테스트 186개 작성 및 배포 후 화면 테스트 116개 추가",
+            "Figma 라이브러리를 코드 폴더 구조와 같은 4개 섹션으로 재구성하고 색상 변수를 87개에서 68개로 정리",
         ],
         stack: ["React", "TypeScript", "Electron", "Vite", "Tailwind CSS", "Zustand", "zod", "i18next"],
         github: "https://github.com/PRE-K3PA/cavac-kiosk-game",
@@ -43,11 +46,11 @@ export const WORKS: Record<ProjectKey, WorkInfo> = {
         period: "2026.03 – 2026.05",
         team: "FE 6",
         summary: "관심사에 맞는 모임을 탐색하고 참여·개설·관리할 수 있는 커뮤니티형 모임 플랫폼입니다.",
-        points: [
-            "모임 탐색: 지역, 날짜, 카테고리 기반으로 원하는 모임을 찾습니다",
-            "모임 참여/관리: 참여와 찜하기, 모임 개설 및 관리를 제공합니다",
-            "리뷰: 참여 후 리뷰를 작성하고 조회합니다",
-            "커넥트(자유게시판): 게시글과 댓글로 소통하고 알림과 마이페이지로 활동을 관리합니다",
+        contributions: [
+            "ESLint·Prettier·Husky와 이슈·PR 템플릿을 구성하고 Storybook 기반 컴포넌트 개발 환경 구축",
+            "모임 상세 페이지의 초기 렌더에 필요한 API 4개를 서버에서 Prefetch하고, 섹션별 ErrorBoundary·Suspense로 참가자·리뷰·관련 모임 API 장애가 페이지 전체로 전파되지 않도록 설계",
+            "Sentry 기반 에러 모니터링 환경을 구축하고, 공통 API 요청 계층에서 수집한 5xx 오류를 HMAC 서명 검증을 적용한 Webhook으로 Discord 팀 채널에 실시간 공유",
+            "참가자 목록 무한 스크롤(중복 데이터 표시 방지 검증 포함)과 커서 기반 API용 리뷰 섹션 페이지네이션 훅 개발",
         ],
         stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "React Hook Form", "Zod", "MSW", "Storybook"],
         github: "https://github.com/Re-bootWorks/Reboot",
@@ -59,14 +62,14 @@ export const WORKS: Record<ProjectKey, WorkInfo> = {
         period: "2025.05 – 2025.12",
         team: "FE 2 · BE 2",
         summary: "공연 일정 조회부터 좌석 선택, 결제, QR 티켓 발급까지 끊김 없이 제공하는 공연 좌석 예매 서비스입니다.",
-        points: [
-            "인증: OAuth 2.0 소셜 로그인을 지원합니다",
-            "공연 예매: 공연 검색과 상세 조회, 실시간 좌석 상태를 확인합니다",
-            "결제: 결제 검증과 실패 시 좌석 점유 해제를 처리합니다",
-            "티켓 관리: 예매 내역 확인, QR 티켓 발급, 리뷰와 평점을 제공합니다",
+        contributions: [
+            "좌석 병합·구역별 금액 계산·최대 4석 선택 훅 개발, 대기 화면·스케줄 ID 로드 오류 등 QA 이슈 해결",
+            "파일마다 흩어진 fetch 호출을 제네릭 + 인증 옵션 + 상태코드→에러 타입 매핑 구조로 통합",
+            "GitHub Actions 워크플로우 3개 구축, 빌드된 dist/assets/*.js 에 각 VITE_* 값이 들어 있는지 검사해 환경 변수 미반영으로 배포 후 API 호출이 실패하던 문제를 CI에서 사전 차단",
+            "리뷰 API가 실패하면 공연 상세 페이지 전체가 에러 화면으로 바뀌던 문제를, 섹션 내부에서 loading/error/empty 로 분기 렌더하도록 격리해 해결",
         ],
         stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "Zustand", "Jest", "MSW", "Toss Payments SDK"],
-        github: "https://github.com/next-frame-lab/uiux-server",
+        github: "https://github.com/orgs/next-frame-lab/repositories",
         portfolio: `${PORTFOLIO_SITE}/portfolio/nextframe`,
     },
 };
