@@ -21,7 +21,7 @@ interface ProjectCardProps {
 }
 
 /**
- * 프로젝트 카드 (이름, 기간·팀, 요약, 내가 한 일, 기술 스택, 포트폴리오·GitHub·서비스 링크)
+ * 프로젝트 카드 (이름, 기간·팀, 요약, 작업, 기술 스택, 포트폴리오·GitHub·서비스 링크)
  *
  * 링크는 "포트폴리오 보기"만 글자가 있는 주 버튼이고, GitHub·서비스는 아이콘 버튼이다(카드 영역을 덜 차지하도록. aria-label·title 로 이름을 알린다).
  *
@@ -86,10 +86,10 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
 
             {/* 목록 이름은 ul 의 aria-label 이 맡으므로 눈에 보이는 제목은 스크린리더가 한 번 더 읽지 않게 숨긴다 */}
             <p aria-hidden="true" className={`mt-4 font-display text-sm font-semibold tracking-[0.1em] mobile:text-xs ${CARD_TEXT.sub}`}>
-                내가 한 일
+                작업
             </p>
             <ul
-                aria-label="내가 한 일"
+                aria-label="작업"
                 className={`mt-2 space-y-2 leading-relaxed ${stacked ? "text-sm" : ""}`}
                 style={stacked ? undefined : {fontSize: `${SIDE_TEXT_REM}rem`}}
             >

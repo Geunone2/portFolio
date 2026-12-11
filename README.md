@@ -58,7 +58,7 @@ scripts/subset-fonts.py 웹폰트를 필요한 글자만 남겨 줄이는 스크
 |---|---|
 | 이름, 한 줄 소개, 자기소개, 이력서 PDF 주소 | `src/data/about.ts` |
 | 이력서 PDF 파일(About 카드의 다운로드 버튼) | `public/assets/박근원 이력서.pdf` (같은 이름으로 덮어쓰기) |
-| 프로젝트 3개의 기간·팀·요약·내가 한 일·기술 스택·링크(포트폴리오·GitHub·서비스) | `src/data/works.ts` |
+| 프로젝트 3개의 기간·팀·요약·작업·기술 스택·링크(포트폴리오·GitHub·서비스) | `src/data/works.ts` |
 | 연락처(Email, GitHub) | `src/data/contactLinks.ts` |
 | 직무, Home 문구, 안내 문구 | `src/data/siteCopy.ts` |
 | 액자에 걸리는 이미지 | `src/load/frameImages.ts` |
