@@ -24,9 +24,10 @@ interface ProjectCardProps {
 }
 
 /**
- * 프로젝트 카드 (이름, 기간·팀, 요약, 작업, 기술 스택, 포트폴리오·GitHub·서비스 링크)
+ * 프로젝트 카드 (이름, 기간·팀, 포트폴리오·GitHub·서비스 링크, 요약, 작업, 기술 스택)
  *
  * 링크는 "포트폴리오 보기"만 글자가 있는 주 버튼이고, GitHub·서비스는 아이콘 버튼이다(카드 영역을 덜 차지하도록. aria-label·title 로 이름을 알린다).
+ * 링크 줄은 기간·팀 바로 아래에 둔다. 카드 맨 아래에 두면 스크롤이 필요한 크기에서 첫 화면 아래로 잘리고, 스크롤할 때 "아래로 스크롤" 알약에 가려진다. (실기기 QA 2026-12-14)
  *
  * 제목 옆에서 이전/다음 프로젝트(처음과 끝에서는 비활성), 오른쪽 위 뒤로가기 버튼과 Esc 안내(가로 화면만).
  * 이 버튼들은 터치 기기(pointer: coarse)에서만 44px 로 커진다. (마우스에서는 그대로. 링크 버튼은 항상 44px)
@@ -86,34 +87,7 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
                 <span>{work.team}</span>
             </p>
 
-            <p className="mt-4 text-base font-medium leading-snug mobile:text-lg">{work.summary}</p>
-
-            {/* 목록 이름은 ul 의 aria-label 이 맡으므로 눈에 보이는 제목은 스크린리더가 한 번 더 읽지 않게 숨긴다 */}
-            <p aria-hidden="true" className={`mt-4 font-display text-sm font-semibold tracking-[0.1em] mobile:text-xs ${CARD_TEXT.sub}`}>
-                작업
-            </p>
-            <ul
-                aria-label="작업"
-                className={`mt-2 space-y-2 leading-relaxed ${stacked ? "text-sm" : ""}`}
-                style={stacked ? undefined : {fontSize: `${SIDE_TEXT_REM}rem`}}
-            >
-                {work.contributions.map((item) => (
-                    <li key={item} className="flex gap-3">
-                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        <span>{item}</span>
-                    </li>
-                ))}
-            </ul>
-
-            <ul className="mt-3 flex flex-wrap gap-2" aria-label="기술 스택">
-                {work.stack.map((tech) => (
-                    <li key={tech} className={`rounded-full px-3 py-1 text-[0.7rem] font-medium leading-[1.333] mobile:text-xs ${CARD_TEXT.chip}`}>
-                        {tech}
-                    </li>
-                ))}
-            </ul>
-
-            <div className="mt-4 flex flex-wrap items-center gap-3 mobile:gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-3 mobile:gap-2">
                 {/* 포트폴리오 사이트(수치·문제 해결 글)로 이어 주는 것이 이 카드의 주 목적이라 글자가 있는 주 버튼으로 맨 앞에 둔다 */}
                 <a
                     href={work.portfolio}
@@ -151,6 +125,33 @@ export default function ProjectCard({projectKey, side, stacked, visible, onStep,
                     </a>
                 )}
             </div>
+
+            <p className="mt-4 text-base font-medium leading-snug mobile:text-lg">{work.summary}</p>
+
+            {/* 목록 이름은 ul 의 aria-label 이 맡으므로 눈에 보이는 제목은 스크린리더가 한 번 더 읽지 않게 숨긴다 */}
+            <p aria-hidden="true" className={`mt-4 font-display text-sm font-semibold tracking-[0.1em] mobile:text-xs ${CARD_TEXT.sub}`}>
+                작업
+            </p>
+            <ul
+                aria-label="작업"
+                className={`mt-2 space-y-2 leading-relaxed ${stacked ? "text-sm" : ""}`}
+                style={stacked ? undefined : {fontSize: `${SIDE_TEXT_REM}rem`}}
+            >
+                {work.contributions.map((item) => (
+                    <li key={item} className="flex gap-3">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>{item}</span>
+                    </li>
+                ))}
+            </ul>
+
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="기술 스택">
+                {work.stack.map((tech) => (
+                    <li key={tech} className={`rounded-full px-3 py-1 text-[0.7rem] font-medium leading-[1.333] mobile:text-xs ${CARD_TEXT.chip}`}>
+                        {tech}
+                    </li>
+                ))}
+            </ul>
         </Card>
     );
 }
