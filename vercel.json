@@ -1,0 +1,13 @@
+{
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"resume.pdf\"; filename*=UTF-8''%EB%B0%95%EA%B7%BC%EC%9B%90%20%EC%9D%B4%EB%A0%A5%EC%84%9C.pdf"
+        }
+      ]
+    }
+  ]
+}
