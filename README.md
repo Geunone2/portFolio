@@ -2,6 +2,8 @@
 
 3D 전시관을 걸어 다니며 보는 프론트엔드 개발자 포트폴리오입니다. 스크롤·키보드·드래그로 정류장(Home → About → Works → Contact)을 이동하고, Works 에서는 액자를 눌러 프로젝트 카드를 확인합니다. 3D(WebGL)를 쓸 수 없는 브라우저에서는 같은 내용을 한 화면으로 요약해 보여줍니다.
 
+**배포 주소:** https://portfolio-parkgeunwons-projects.vercel.app/
+
 ## 기술 스택
 
 - React 19, TypeScript, Vite 7
